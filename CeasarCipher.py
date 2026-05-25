@@ -16,7 +16,7 @@ def encrypt(text,s):
     return result
 
 #check the above function
-text = "ATTaCKAtONCE123"
+text = input("Enter the text to encrypt: ")
 s = 4
 print ("Text  : " + text)
 print ("Shift : " + str(s))

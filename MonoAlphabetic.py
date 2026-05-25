@@ -1,43 +1,36 @@
-import string
-
-# Generate a random substitution alphabet
-def generate_key():
-    alphabet = list(string.ascii_uppercase)
-    shuffled = alphabet.copy()
-    import random
-    random.shuffle(shuffled)
-    return dict(zip(alphabet, shuffled))
-
-# Encrypt function
-def encrypt(plaintext, key):
-    plaintext = plaintext.upper()
-    ciphertext = ""
-    for char in plaintext:
-        if char in key:
-            ciphertext += key[char]
+def encrypt(text):
+    cipherText = ""
+    for i in range(len(text)):
+        if text[i].isupper():
+            x = (ord(text[i]) - ord('A') + 13) % 26 + ord('A')
+            cipherText += chr(x)
+        elif text[i].islower():
+            x = (ord(text[i]) - ord('a') + 13) % 26 + ord('a')
+            cipherText += chr(x)
         else:
-            ciphertext += char  # keep spaces/punctuation unchanged
-    return ciphertext
+            cipherText += text[i]
 
-# Decrypt function
-def decrypt(ciphertext, key):
-    reverse_key = {v: k for k, v in key.items()}
-    plaintext = ""
-    for char in ciphertext:
-        if char in reverse_key:
-            plaintext += reverse_key[char]
+    return cipherText
+
+
+def decrypt(cipherText):
+    text = ""
+    for i in range(len(cipherText)):
+        if cipherText[i].isupper():
+            x = (ord(cipherText[i]) - ord('A') - 13) % 26 + ord('A')
+            text += chr(x)
+        elif cipherText[i].islower():
+            x = (ord(cipherText[i]) - ord('a') - 13) % 26 + ord('a')
+            text += chr(x)
         else:
-            plaintext += char
-    return plaintext
+            text += cipherText[i]
 
-# Example usage
-key = generate_key()
-print("Substitution Key:", key)
+    return text
 
-message = "HELLO WORLD"
-encrypted = encrypt(message, key)
-decrypted = decrypt(encrypted, key)
+plainText = input("Enter the plain text: ")
+cipherText = encrypt(plainText)
+decryptedText = decrypt(cipherText)
 
-print("Original:", message)
-print("Encrypted:", encrypted)
-print("Decrypted:", decrypted)
+print("Plain Text - " + plainText)
+print("Cipher Text - " + cipherText)
+print("Decrypted Text - " + decryptedText)

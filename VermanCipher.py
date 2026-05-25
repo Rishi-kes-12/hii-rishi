@@ -17,8 +17,8 @@ def stringEncryption(text, key):
     return cipherText
 
 
-plainText = "Hello"
-key = "MONEY"
+plainText = input("Enter the plain text: ")
+key = input("Enter the key: ")
 
 encryptedText = stringEncryption(plainText.upper(), key.upper())
 print("Cipher Text - " + encryptedText)
